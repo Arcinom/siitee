@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>CodeMaster | یادگیری برنامه‌نویسی</title>
+  <style>
+    :root{--bg:#090d18;--panel:#111827;--panel2:#0d1422;--line:#253149;--text:#edf2ff;--muted:#9aa8c2;--purple:#8b5cf6;--cyan:#22d3ee;--green:#34d399}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#1d1740 0,transparent 30%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+    button,select,textarea{font:inherit}button{cursor:pointer}.top{position:sticky;top:0;z-index:5;background:#090d18df;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{font-size:21px;font-weight:900;direction:ltr;color:white}.brand span{color:var(--cyan)}.navlinks{display:flex;gap:20px}.navlinks a{color:var(--muted);text-decoration:none;font-size:14px}.navlinks a:hover{color:white}
+    .wrap{max-width:1180px;margin:auto;padding:0 22px}.hero{padding:76px 0 52px;display:grid;grid-template-columns:1.1fr .9fr;gap:35px;align-items:center}.tag{display:inline-flex;gap:8px;align-items:center;border:1px solid #55418b;background:#21183a;color:#c4b5fd;padding:6px 12px;border-radius:30px;font-size:12px}
+    h1{font-size:clamp(34px,5vw,58px);line-height:1.25;margin:18px 0}.grad{background:linear-gradient(90deg,var(--cyan),#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);font-size:17px;max-width:610px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{border:0;border-radius:11px;padding:11px 18px;font-weight:700}.primary{background:linear-gradient(100deg,var(--purple),#6d5dfc);color:white;box-shadow:0 8px 25px #7048e544}.secondary{background:#1b2639;color:var(--text);border:1px solid var(--line)}
+    .hero-card{background:linear-gradient(145deg,#18243a,#111827);border:1px solid #34415b;border-radius:18px;padding:20px;box-shadow:0 20px 70px #0008;transform:rotate(-1deg)}.window{display:flex;gap:6px;margin-bottom:15px}.dot{width:9px;height:9px;border-radius:50%;background:#fb7185}.dot:nth-child(2){background:#fbbf24}.dot:nth-child(3){background:#34d399}
+    pre{margin:0;white-space:pre-wrap;direction:ltr;text-align:left;color:#c4d2ec;font:14px/1.9 Consolas,monospace}.kw{color:#c4b5fd}.fn{color:#67e8f9}.str{color:#86efac}
+    .section{padding:35px 0 65px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:22px}.section h2{font-size:27px;margin:0}.sub{color:var(--muted);margin:5px 0 0}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{background:linear-gradient(145deg,var(--panel),#0e1523);border:1px solid var(--line);border-radius:15px;padding:19px;transition:.2s}.card:hover{transform:translateY(-4px);border-color:#6550a9}.emoji{font-size:28px}.card h3{margin:9px 0 3px}.card p{color:var(--muted);font-size:13px;margin:0 0 15px}.card button{background:#202b40;border:1px solid #34415b;color:white;border-radius:8px;padding:7px 12px;font-size:13px}
+    .workspace{background:#0d1422;border:1px solid var(--line);border-radius:17px;overflow:hidden}.workbar{padding:13px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}.workbar strong{font-size:15px}.controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.controls select{background:#172236;color:white;border:1px solid #34415b;border-radius:8px;padding:8px 10px}.run{background:#10b981;color:#04130e;border:0;border-radius:8px;padding:8px 15px;font-weight:900}.editor-grid{display:grid;grid-template-columns:1fr 1fr;min-height:330px}.editor-side{border-left:1px solid var(--line)}.pane-title{padding:9px 14px;color:#aab8d0;font-size:12px;border-bottom:1px solid #202b40}.editor{width:100%;height:300px;resize:vertical;background:#080e19;color:#d9e5ff;border:0;outline:0;padding:16px;direction:ltr;text-align:left;font:14px/1.8 Consolas,monospace;tab-size:2}.output{height:300px;overflow:auto;padding:16px;direction:ltr;text-align:left;background:#080e19;color:#d9e5ff;font:14px/1.8 Consolas,monospace;white-space:pre-wrap}.hint{padding:12px 16px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature{padding:20px;border-radius:14px;background:#111827;border:1px solid var(--line)}.feature b{display:block;margin:7px 0}.feature span{color:var(--muted);font-size:13px}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px;text-align:center}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:48px}.cards{grid-template-columns:repeat(2,1fr)}.features{grid-template-columns:1fr 1fr}.navlinks{display:none}}
+    @media(max-width:560px){.wrap{padding:0 15px}.cards{grid-template-columns:1fr 1fr;gap:9px}.card{padding:13px}.editor-grid{grid-template-columns:1fr}.editor-side{border-left:0;border-bottom:1px solid var(--line)}.editor,.output{height:230px}.features{grid-template-columns:1fr}.hero{padding-top:38px}}
+  </style>
+</head>
+<body>
+<header class="top"><nav class="nav"><div class="brand">CODE<span>MASTER</span></div><div class="navlinks"><a href="#courses">دوره‌ها</a><a href="#playground">محیط کدنویسی</a><a href="#features">امکانات</a></div><a class="btn secondary" href="#playground">شروع تمرین</a></nav></header>
+<main>
+  <section class="wrap hero">
+    <div><span class="tag">✦ مسیر یادگیری برنامه‌نویسی</span><h1>ایده‌هات رو به <span class="grad">کد تبدیل کن</span></h1><p>با درس‌های ساده شروع کن، مثال‌ها رو تغییر بده و نتیجه کدت رو همان‌جا ببین. یک فضای تمرینی برای Python، HTML، CSS و JavaScript.</p><div class="actions"><a class="btn primary" href="#playground" style="text-decoration:none">رفتن به محیط کدنویسی ←</a><a class="btn secondary" href="#courses" style="text-decoration:none">مشاهده زبان‌ها</a></div></div>
+    <div class="hero-card"><div class="window"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><pre><span class="kw">def</span> <span class="fn">welcome</span>(name):
+    <span class="kw">return</span> <span class="str">f"سلام {name}!"</span>
+
+<span class="kw">for</span> learner <span class="kw">in</span> [<span class="str">"Python"</span>, <span class="str">"Web"</span>]:
+    print(welcome(learner))
+
+<span class="kw"># هر روز یک قدم جلوتر</span></pre></div>
+  </section>
+  <section class="wrap section" id="courses"><div class="section-head"><div><h2>از کجا شروع کنیم؟</h2><p class="sub">یک زبان را انتخاب کن و اولین تمرینت را اجرا کن.</p></div></div>
+    <div class="cards">
+      <article class="card"><div class="emoji">🐍</div><h3>Python</h3><p>مناسب شروع برنامه‌نویسی، منطق و پروژه‌ها.</p><button onclick="loadExample('python')">تمرین Python</button></article>
+      <article class="card"><div class="emoji">🧱</div><h3>HTML</h3><p>ساختار صفحه‌های وب را یاد بگیر.</p><button onclick="loadExample('html')">تمرین HTML</button></article>
+      <article class="card"><div class="emoji">🎨</div><h3>CSS</h3><p>به صفحه‌ها رنگ، چیدمان و سبک بده.</p><button onclick="loadExample('css')">تمرین CSS</button></article>
+      <article class="card"><div class="emoji">⚡</div><h3>JavaScript</h3><p>به وب‌سایتت رفتار و تعامل اضافه کن.</p><button onclick="loadExample('javascript')">تمرین JavaScript</button></article>
+    </div>
+  </section>
+  <section class="wrap section" id="playground"><div class="section-head"><div><h2>محیط اجرای آنلاین کد</h2><p class="sub">کد نمونه را تغییر بده و روی اجرا بزن.</p></div></div>
+    <div class="workspace"><div class="workbar"><strong>⌘ Code Playground</strong><div class="controls"><select id="language" aria-label="زبان برنامه‌نویسی" onchange="changeLanguage()"><option value="python">Python</option><option value="html">HTML</option><option value="css">CSS</option><option value="javascript">JavaScript</option></select><button class="secondary btn" onclick="resetCode()">بازنشانی</button><button class="run" onclick="runCode()">▶ اجرا</button></div></div>
+      <div class="editor-grid"><div class="editor-side"><div class="pane-title">ویرایشگر کد</div><textarea class="editor" id="code" spellcheck="false" aria-label="ویرایشگر کد"></textarea></div><div><div class="pane-title">خروجی</div><div class="output" id="output">خروجی برنامه اینجا نمایش داده می‌شود...</div></div></div>
+      <div class="hint" id="hint">برای اجرای Python، اتصال اینترنت لازم است تا موتور Python در مرورگر بارگذاری شود. کدها روی دستگاه شما اجرا می‌شوند.</div>
+    </div>
+  </section>
+  <section class="wrap section" id="features"><div class="section-head"><div><h2>امکانات CodeMaster</h2><p class="sub">محیطی ساده برای یادگیری با تمرین عملی.</p></div></div><div class="features">
+    <div class="feature">🚀<b>اجرای سریع</b><span>نتیجه کد را بدون نصب محیط توسعه ببین.</span></div>
+    <div class="feature">📱<b>سازگار با موبایل</b><span>چیدمان واکنش‌گرا برای گوشی و رایانه.</span></div>
+    <div class="feature">🧠<b>یادگیری با مثال</b><span>از نمونه‌های کوتاه شروع کن و آن‌ها را تغییر بده.</span></div>
+  </div></section>
+</main>
+<footer><div class="wrap">ساخته‌شده برای یادگیری و خلاقیت · CodeMaster © 2026</div></footer>
+<script>
+const examples = {
+ python: `name = "دوست برنامه‌نویس"\nfor i in range(3):\n    print("سلام", name, i + 1)`,
+ html: `<h1>سلام دنیا! 👋</h1>\n<p>این اولین صفحه HTML من است.</p>\n<button onclick="alert('آفرین!')">کلیک کن</button>`,
+ css: `body {\n  background: #101827;\n  color: #e8edff;\n  font-family: Tahoma, sans-serif;\n  text-align: center;\n  padding: 40px;\n}\nh1 { color: #22d3ee; }`,
+ javascript: `const name = "CodeMaster";\nconsole.log("سلام از " + name);\nfor (let i = 1; i <= 3; i++) {\n  console.log("تمرین شماره " + i);\n}`
+};
+const editor = document.getElementById('code');
+const output = document.getElementById('output');
+const language = document.getElementById('language');
+function loadExample(lang){language.value=lang;editor.value=examples[lang];runCode();document.getElementById('playground').scrollIntoView({behavior:'smooth'});}
+function changeLanguage(){editor.value=examples[language.value];output.textContent='کد آماده است. برای دیدن نتیجه روی اجرا بزن.';}
+function resetCode(){editor.value=examples[language.value];output.textContent='کد به نمونه اولیه برگشت.';}
+async function runCode(){
+ const lang=language.value, code=editor.value;
+ output.textContent='در حال اجرا...';
+ if(lang==='html'){
+   const frame=document.createElement('iframe');
+   frame.setAttribute('sandbox','allow-scripts');
+   frame.style.cssText='width:100%;height:280px;background:white;border:0;border-radius:8px';
+   output.replaceChildren(frame);
+   frame.srcdoc=code;
+   return;
+ }
+ if(lang==='css'){
+   const frame=document.createElement('iframe');
+   frame.setAttribute('sandbox','allow-scripts');
+   frame.style.cssText='width:100%;height:280px;background:white;border:0;border-radius:8px';
+   output.replaceChildren(frame);
+   frame.srcdoc=`<!doctype html><html><head><style>${code}</style></head><body><h1>سلام CSS!</h1><p>استایل‌های خودت را در ویرایشگر تغییر بده.</p><button>یک دکمه نمونه</button></body></html>`;
+   return;
+ }
+ if(lang==='javascript'){
+   const logs=[];
+   const safeConsole={log:(...args)=>logs.push(args.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' ')),error:(...args)=>logs.push('خطا: '+args.join(' ')),warn:(...args)=>logs.push(args.join(' '))};
+   try{
+     const fn=new Function('console',`"use strict";\n${code}`);
+     fn(safeConsole);output.textContent=logs.join('\n')||'کد اجرا شد، اما خروجی console.log نداشت.';
+   }catch(e){output.textContent=e.name+': '+e.message;}
+   return;
+ }
+ try{
+   if(!window.loadPyodideInstance){
+     output.textContent='در حال بارگذاری Python...';
+     if(!window.pyodideScriptLoaded){
+       await new Promise((resolve,reject)=>{
+         const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js';
+         s.onload=resolve;s.onerror=()=>reject(new Error('بارگذاری موتور Python ناموفق بود. اتصال اینترنت را بررسی کن.'));
+         document.head.appendChild(s);window.pyodideScriptLoaded=true;
+       });
+     }
+     window.loadPyodideInstance=await loadPyodide();
+   }
+   const py=await window.loadPyodideInstance;
+   py.setStdout({batched:(msg)=>{output.textContent+=(output.textContent?'\n':'')+msg;}});
+   py.setStderr({batched:(msg)=>{output.textContent+=(output.textContent?'\n':'')+'خطا: '+msg;}});
+   output.textContent='';
+   await py.runPythonAsync(code);
+   if(!output.textContent)output.textContent='کد اجرا شد، اما خروجی چاپی نداشت.';
+ }catch(e){output.textContent='خطا: '+e.message;}
+}
+editor.value=examples.python;
+</script>
+</body>
+</html>
